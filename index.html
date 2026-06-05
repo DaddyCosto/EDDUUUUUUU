@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Touche moi 3 fois</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff7eb3,#ff758c);
+    font-family:Arial,sans-serif;
+}
+
+button{
+    padding:20px 40px;
+    font-size:1.5rem;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+<body>
+
+<button id="btn">Touche moi 3 fois</button>
+
+<audio id="music" src="Maestro.mp3"></audio>
+
+<script>
+const btn = document.getElementById("btn");
+const music = document.getElementById("music");
+
+let touches = 0;
+
+btn.addEventListener("click", () => {
+    touches++;
+
+    if(touches < 3){
+        btn.textContent = `Encore ${3 - touches} fois`;
+    } else {
+        music.play();
+        btn.textContent = "🎵 Musique lancée !";
+        btn.disabled = true;
+    }
+});
+</script>
+
+</body>
+</html>
